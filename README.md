@@ -69,3 +69,20 @@ The dates and sources are fictional. Approval means a curator accepted the obser
 The seven tests cover conflicting observations, audience-specific results, release restrictions, role and approval checks, replay protection, revision isolation, and withdrawal. Try changing the interview's release permission in the example. The interview still requires an explicit publication decision.
 
 The demo accepts a role argument from a trusted test harness. A deployed system would derive the role from a verified session, enforce permissions in storage and the API, and keep private records out of the public retrieval service. The [decision record](docs/decisions.md) covers these boundaries, failure handling, and evaluation before deployment.
+
+## Deployment design and migration path
+
+The proposed pilot pairs Firebase Hosting and Authentication with Supabase PostgreSQL, pgvector, and private Storage. A release projection keeps the reader search path separate from internal evidence. The design preserves the identity issuer and relational model if operational needs later justify dedicated Google Cloud services.
+
+~~~mermaid
+flowchart LR
+  UI[Static Firebase Hosting] --> Auth[Firebase Authentication]
+  UI -->|ID token| API[Scoped Supabase operations]
+  API --> DB[PostgreSQL and pgvector]
+  API --> Objects[Private Supabase Storage]
+  API -.->|API transition| Run[Cloud Run]
+  DB -.->|Validated restore| SQL[Cloud SQL]
+  Objects -.->|Separate object copy| GCS[Google Cloud Storage]
+~~~
+
+Dotted lines show planned transitions. The [deployment decision](docs/decisions.md#5-start-with-firebase-and-supabase) explains identity mapping, policy portability, cost limits, and rollback. The Python example runs offline and makes no claims about deployed infrastructure.

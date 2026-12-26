@@ -38,3 +38,19 @@ A production release transaction records both the decision and an event for inde
 | Operating cost | Compute and review time per accepted observation | Compare extraction strategies on the same labeled sample |
 
 These are proposed evaluation criteria. The repository contains no production measurements. The local tests cover the publication model only.
+
+## 5. Start with Firebase and Supabase
+
+The proposed static site uses Firebase Hosting. Firebase Authentication supplies identity to Supabase through its [third-party integration](https://supabase.com/docs/guides/auth/third-party/firebase-auth). A trusted operator assigns the authenticated claim. Application grants remain independent of that claim. Resolve the verified issuer and subject to a stable profile, and enforce access through narrow operations, PostgreSQL row-level security, and private storage policies. No administrative credentials belong in a client.
+
+The pilot targets zero incremental platform charges within free quotas. Track database and vector growth, upload capacity, egress, and inactivity pauses. Constrain each upload to a single reserved quarantine object. Keep inspection isolated. Only an explicitly authorized release can update the reader projection.
+
+**Trade-off.** A second vendor introduces identity integration and operational limits. Starting with PostgreSQL and pgvector avoids converting a document database when the application moves to managed PostgreSQL.
+
+## 6. Rehearse a Google Cloud migration
+
+Review the move when storage pressure, latency, downtime tolerance, or privileged workflows justify the operating cost. Keep Firebase identity stable. Move verified API operations to Cloud Run, application schemas and vectors to Cloud SQL, and permitted files separately to private Google Cloud Storage. Isolate provider-specific policy helpers from portable migrations. Size connection pools and test permission context across reused sessions.
+
+Rehearse a restore with synthetic data. Check row counts, file digests, source locators, access denials, and search eligibility. Freeze writes for a final consistent copy, test target reads, and allow a single writer. Disable obsolete direct access. Before target writes, rollback can restore the old path after reconciling withdrawals. After target writes, replay and verify new events and objects first. Keep service closed if authorization cannot be verified.
+
+Use scoped IAM, Secret Manager, Cloud Logging, and Cloud Monitoring in the target design. Terraform and GitHub Actions are planned for repeatable changes. Measure actual costs and restore times during future drills. No cloud services or migration tools run in the offline demo.
